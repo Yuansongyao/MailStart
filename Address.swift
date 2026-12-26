@@ -24,8 +24,3 @@ struct Address {
         }
     }
 }
-
-enum Step: Int {
-    case prepare, opened, done
-    var label: String { ["准备邮箱名", "等待手动确认", "已手动标记完成"][rawValue] }
-}

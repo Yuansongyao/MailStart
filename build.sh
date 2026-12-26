@@ -14,7 +14,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$temp/MailStart.iconse
 cp Info.plist "$app/Contents/"
 xcrun swift Icon.swift "$temp/MailStart.iconset"
 iconutil -c icns "$temp/MailStart.iconset" -o "$app/Contents/Resources/MailStart.icns"
-xcrun swiftc -parse-as-library -target arm64-apple-macos14.0 -O Address.swift MailStart.swift -o "$app/Contents/MacOS/MailStart"
+xcrun swiftc -parse-as-library -target arm64-apple-macos14.0 -O Address.swift Records.swift MailStart.swift -o "$app/Contents/MacOS/MailStart"
 codesign --sign - --force --timestamp=none "$app"
 codesign --verify --strict "$app"
 mv -n "$app" "$out/"
